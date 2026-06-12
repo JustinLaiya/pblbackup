@@ -1,0 +1,564 @@
+import 'package:flutter/material.dart';
+
+class OnboardingSlider extends StatelessWidget {
+  final PageController pageController;
+  final ValueChanged<int> onPageChanged;
+
+  const OnboardingSlider({
+    super.key,
+    required this.pageController,
+    required this.onPageChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return PageView(
+      controller: pageController,
+      onPageChanged: onPageChanged,
+      children: [
+        _buildSlide1Illustration(),
+        _buildSlide2Illustration(),
+        _buildSlide3Illustration(),
+      ],
+    );
+  }
+
+  Widget _buildSlide1Illustration() {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned(
+          top: 20,
+          left: 40,
+          child: CircleAvatar(
+            radius: 40,
+            backgroundColor: const Color(0xFFE8CDB6).withOpacity(0.6),
+          ),
+        ),
+        Positioned(
+          bottom: 60,
+          right: 30,
+          child: CircleAvatar(
+            radius: 20,
+            backgroundColor: const Color(0xFFE8CDB6).withOpacity(0.8),
+          ),
+        ),
+        Container(
+          width: 250,
+          height: 250,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: const Color(0xFFE8CDB6).withOpacity(0.4),
+          ),
+        ),
+        Container(
+          width: 180,
+          height: 320,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+            border: Border.all(color: Colors.grey.shade200, width: 2),
+          ),
+          child: Column(
+            children: [
+              Container(
+                height: 40,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF8B2B0F),
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                ),
+                alignment: Alignment.center,
+                child: const Text(
+                  "Kontraktor",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              _buildMockListCard(),
+              _buildMockListCard(active: true),
+              _buildMockListCard(),
+              const Spacer(),
+              Container(
+                margin: const EdgeInsets.all(12),
+                height: 20,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade200,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          top: 60,
+          right: 60,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF8B2B0F),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.white, width: 2),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.verified, color: Colors.white, size: 12),
+                SizedBox(width: 4),
+                Text(
+                  "Verified",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Positioned(
+          bottom: 90,
+          left: 70,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)],
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.star, color: Colors.amber, size: 12),
+                SizedBox(width: 4),
+                Text(
+                  "4.9",
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMockListCard({bool active = false}) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: active ? const Color(0xFF8B2B0F) : Colors.grey.shade200,
+          width: 1.5,
+        ),
+        boxShadow: active
+            ? [
+                BoxShadow(
+                  color: const Color(0xFF8B2B0F).withOpacity(0.1),
+                  blurRadius: 10,
+                ),
+              ]
+            : [],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: const Color(0xFFE8CDB6),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: const Icon(Icons.business, color: Color(0xFF8B2B0F), size: 16),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(height: 6, width: 50, color: Colors.black87),
+                const SizedBox(height: 4),
+                Row(
+                  children: List.generate(
+                    5,
+                    (index) => const Icon(Icons.star, color: Colors.amber, size: 8),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 20,
+            height: 20,
+            decoration: BoxDecoration(
+              color: active ? const Color(0xFF8B2B0F) : Colors.grey.shade300,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.check, color: Colors.white, size: 12),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSlide2Illustration() {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned(
+          top: 40,
+          left: 50,
+          child: CircleAvatar(
+            radius: 20,
+            backgroundColor: const Color(0xFFE8CDB6).withOpacity(0.8),
+          ),
+        ),
+        Container(
+          width: 260,
+          height: 260,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: const Color(0xFFE8CDB6).withOpacity(0.4),
+          ),
+        ),
+        Positioned(
+          left: 60,
+          child: Container(
+            width: 140,
+            height: 180,
+            decoration: BoxDecoration(
+              color: const Color(0xFFC95E36).withOpacity(0.8),
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+        ),
+        Positioned(
+          right: 60,
+          child: Container(
+            width: 140,
+            height: 160,
+            decoration: BoxDecoration(
+              color: const Color(0xFFE8CDB6),
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+        ),
+        Container(
+          width: 200,
+          height: 240,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.15),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Column(
+            children: [
+              Container(
+                height: 40,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF8B2B0F),
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                ),
+                alignment: Alignment.center,
+                child: const Text(
+                  "PROPOSAL PROYEK",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE8CDB6),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Icon(Icons.assignment, color: Color(0xFF8B2B0F), size: 16),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(child: Container(height: 8, color: Colors.grey.shade300)),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Container(height: 6, width: double.infinity, color: Colors.grey.shade200),
+                    const SizedBox(height: 8),
+                    Container(height: 6, width: 120, color: Colors.grey.shade200),
+                    const SizedBox(height: 8),
+                    Container(height: 6, width: 80, color: Colors.grey.shade200),
+                    const SizedBox(height: 24),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        _buildMiniIcon(Icons.home_work),
+                        _buildMiniIcon(Icons.bar_chart),
+                        _buildMiniIcon(Icons.handshake),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          top: 60,
+          right: 70,
+          child: Container(
+            width: 45,
+            height: 45,
+            decoration: BoxDecoration(
+              color: const Color(0xFF8B2B0F),
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 3),
+              boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 8)],
+            ),
+            alignment: Alignment.center,
+            child: const Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text("3", style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold, height: 1.0)),
+                Text("Offer", style: TextStyle(color: Colors.white, fontSize: 8)),
+              ],
+            ),
+          ),
+        ),
+        Positioned(
+          bottom: 30,
+          left: 80,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)],
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.monetization_on, color: Color(0xFFC95E36), size: 14),
+                SizedBox(width: 4),
+                Text("Anggaran", style: TextStyle(color: Colors.black87, fontSize: 10, fontWeight: FontWeight.bold)),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMiniIcon(IconData icon) {
+    return Container(
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE8CDB6).withOpacity(0.5),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Icon(icon, color: const Color(0xFF8B2B0F), size: 14),
+    );
+  }
+
+  Widget _buildSlide3Illustration() {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned(
+          top: 20,
+          left: 40,
+          child: CircleAvatar(
+            radius: 30,
+            backgroundColor: const Color(0xFFE8CDB6).withOpacity(0.8),
+          ),
+        ),
+        Positioned(
+          bottom: 70,
+          right: 40,
+          child: CircleAvatar(
+            radius: 40,
+            backgroundColor: const Color(0xFFE8CDB6).withOpacity(0.4),
+          ),
+        ),
+        Container(
+          width: 220,
+          height: 250,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(height: 8, width: 80, color: Colors.black87),
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE8CDB6),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: const Icon(Icons.analytics, color: Color(0xFF8B2B0F), size: 16),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("Progres Keseluruhan", style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.black54)),
+                  Text("72%", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFFC95E36))),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Stack(
+                children: [
+                  Container(height: 6, width: double.infinity, decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(4))),
+                  Container(height: 6, width: 130, decoration: BoxDecoration(color: const Color(0xFF8B2B0F), borderRadius: BorderRadius.circular(4))),
+                ],
+              ),
+              const SizedBox(height: 24),
+              _buildProgressCheck(active: true),
+              _buildProgressCheck(active: true),
+              _buildProgressCheck(active: false, inProgress: true),
+            ],
+          ),
+        ),
+        Positioned(
+          top: 100,
+          right: 30,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF8B2B0F),
+              borderRadius: BorderRadius.circular(8),
+              boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 10)],
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.camera_alt, color: Colors.white, size: 16),
+                SizedBox(width: 6),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text("Foto Laporan", style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                    Text("12 foto baru", style: TextStyle(color: Colors.white70, fontSize: 8)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        Positioned(
+          bottom: 50,
+          left: 20,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)],
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.notifications_active, color: Color(0xFFC95E36), size: 14),
+                SizedBox(width: 6),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text("Update Milestone", style: TextStyle(color: Colors.black87, fontSize: 10, fontWeight: FontWeight.bold)),
+                    Text("Struktur selesai ✓", style: TextStyle(color: Colors.black54, fontSize: 8)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProgressCheck({bool active = false, bool inProgress = false}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: Row(
+        children: [
+          Container(
+            width: 16,
+            height: 16,
+            decoration: BoxDecoration(
+              color: active ? const Color(0xFF8B2B0F) : Colors.transparent,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: active ? const Color(0xFF8B2B0F) : (inProgress ? const Color(0xFFC95E36) : Colors.grey.shade300),
+                width: 2,
+              ),
+            ),
+            child: active ? const Icon(Icons.check, color: Colors.white, size: 10) : null,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Container(
+              height: 6,
+              decoration: BoxDecoration(
+                color: active ? Colors.grey.shade300 : (inProgress ? const Color(0xFFC95E36) : Colors.grey.shade200),
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(
+            active ? Icons.check_circle : (inProgress ? Icons.access_time_filled : Icons.circle_outlined),
+            color: active ? Colors.green : (inProgress ? const Color(0xFFC95E36) : Colors.grey.shade300),
+            size: 14,
+          ),
+        ],
+      ),
+    );
+  }
+}
